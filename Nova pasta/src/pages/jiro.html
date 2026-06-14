@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIRO — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/style.css">
+<style>
+  .brand-page-hero { background: linear-gradient(135deg, #004d46 0%, #00a89a 60%, #b8fff0 100%); }
+  .add-cart-btn { background: #00897b; }
+  .add-cart-btn:hover { background: #004d46; }
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star" style="color:#3dd6c8;">★</div>
+    <div class="loader-text">JIRO</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo-link">
+      <div class="logo"><span class="logo-star">★</span><span class="logo-text">AKINDO</span><span class="logo-sub">商人の魔法使い</span></div>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link">Início</a>
+      <a href="./contato.html" class="nav-link">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()"><span>🛍️</span><span class="cart-count" id="cart-count">0</span></button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="./login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<section class="brand-page-hero">
+  <div class="brand-hero-content">
+    <span class="brand-hero-emoji">🔧</span>
+    <div class="brand-hero-name">JIRO</div>
+    <div class="brand-hero-tagline">Design Industrial — 工業デザイン</div>
+    <a href="../../index.html" class="brand-back-btn">← Voltar às marcas</a>
+  </div>
+  <div class="hero-deco"><div class="deco-circle c3"></div><div class="deco-star s1">⬡</div></div>
+</section>
+
+<main id="main-content">
+  <section class="products-section">
+    <div style="margin-bottom:2rem; padding:1.5rem; background:#e8fffc; border-left:5px solid #00897b; border-radius:0 12px 12px 0;">
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+        <strong style="color:#00897b;">JIRO</strong> é o irmão mais velho de Tsutomu, dono de um ateliê de design industrial. Sua marca é minimalista, funcional e ousada — peças que parecem saídas de uma galeria de design contemporâneo. Materiais inusitados e formas geométricas são sua assinatura.
+      </p>
+    </div>
+    <div class="section-tag">⬡ COLEÇÃO ⬡</div>
+    <h2 class="section-title">Produtos JIRO</h2>
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#e0fff8,#b0ffe8);">🔧</div>
+        <div class="product-info">
+          <div class="product-name">Cinto Industrial</div>
+          <div class="product-desc">Cinto com fivela metálica geométrica. Couro legítimo, costuras duplas.</div>
+          <div class="product-price">R$ 145,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Cinto Industrial','JIRO',145,'🔧')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#e8fff8,#c0ffe0);">⌚</div>
+        <div class="product-info">
+          <div class="product-name">Relógio Cápsula</div>
+          <div class="product-desc">Relógio com design cápsula, formato cilíndrico único. Pulseira de borracha.</div>
+          <div class="product-price">R$ 380,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Relógio Cápsula','JIRO',380,'⌚')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#f0fffc,#c8fff5);">🧱</div>
+        <div class="product-info">
+          <div class="product-name">Jaqueta Técnica</div>
+          <div class="product-desc">Jaqueta com zíperes funcionais e bolsos técnicos. Material impermeável.</div>
+          <div class="product-price">R$ 465,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Jaqueta Técnica','JIRO',465,'🧱')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#e5fff8,#b8ffe8);">🔩</div>
+        <div class="product-info">
+          <div class="product-name">Colar Hexagonal</div>
+          <div class="product-desc">Pingente hexagonal em aço inox escovado. Corrente de 50cm incluída.</div>
+          <div class="product-price">R$ 72,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Colar Hexagonal','JIRO',72,'🔩')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#eafff8,#c0f8e8);">👟</div>
+        <div class="product-info">
+          <div class="product-name">Tênis Prototype</div>
+          <div class="product-desc">Tênis com sola de borracha injetada e cabedal em couro sintético fosco.</div>
+          <div class="product-price">R$ 520,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Tênis Prototype','JIRO',520,'👟')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#f0fff9,#d0ffe8);">💼</div>
+        <div class="product-info">
+          <div class="product-name">Pasta Portfolio</div>
+          <div class="product-desc">Pasta rígida em alumínio escovado para portfólio A3. Fechamento magnético.</div>
+          <div class="product-price">R$ 248,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Pasta Portfolio','JIRO',248,'💼')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="../../index.html">Início</a><a href="contato.html">Contato</a><a href="login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2024 AKINDO — Inspirado em Gokinjo Monogatari de Ai Yazawa × TOEI Animation</div>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+:root {
+  --bg: #fdf8f0;
+  --bg2: #fff5e8;
+  --ink: #1a1208;
+  --ink2: #4a3828;
+  --accent: #e8390e;
+  --accent2: #ff6b9d;
+  --gold: #c8900a;
+  --border: #d4b896;
+  --radius: 12px;
+  --font-display: 'Zen Dots', cursive;
+  --font-body: 'M PLUS Rounded 1c', sans-serif;
+  --font-jp: 'Noto Serif JP', serif;
+}
+
+html { 
+    scroll-behavior: smooth; 
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+a { 
+    text-decoration: none; color: inherit; 
+}

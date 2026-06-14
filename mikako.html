@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIKAKO — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="./imagens/favicon.ico" type="image/x-icon">
+<style>
+  .brand-page-hero { background: linear-gradient(135deg, #880e4f 0%, #e91e8c 60%, #f8bbd0 100%); }
+  .add-cart-btn { background: #e91e8c; }
+  .add-cart-btn:hover { background: #880e4f; }
+  .brand-about { background: #fce4ec; border-left: 5px solid #e91e8c; }
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star" style="color:#ff6b9d;">★</div>
+    <div class="loader-text">MIKAKO</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-link">
+      <div class="logo">
+        <img src="imagens\logoAkindo.jpg" alt="AKINDO" class="logo-img">
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contato.html" class="nav-link">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        <span class="cart-icon">🛍️</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<section class="brand-page-hero" role="banner">
+  <div class="brand-hero-content">
+    <div class="brand-hero-img">
+      <img src="imagens\logo mikako.png" alt="MIKAKO">
+    </div>
+    <div class="brand-hero-name">MIKAKO</div>
+    <div class="brand-hero-tagline">Happy Berry</div>
+    <a href="index.html" class="brand-back-btn">← Voltar às marcas</a>
+  </div>
+  <div class="hero-deco">
+    <div class="deco-circle c1"></div>
+    <div class="deco-star s1">✦</div>
+    <div class="deco-star s2">★</div>
+  </div>
+</section>
+
+<main id="main-content">
+  <section class="products-section">
+    <div style="margin-bottom:2rem; padding:1.5rem; background:#fce4ec; border-left:5px solid #e91e8c; border-radius:0 12px 12px 0;">
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+        <strong style="color:#e91e8c; font-size:1rem;">HAPPY BERRY</strong> é a marca da estilista mais talentosa de Gokinjo. Seus designs misturam bordados feitos à mão, tecidos inusitados e uma estética única. Cada peça é uma declaração de amor pela moda.
+      </p>
+    </div>
+
+    <div class="section-tag">✦ COLEÇÃO ✦</div>
+    <h2 class="section-title">Produtos HAPPY BERRY</h2>
+
+    
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\broche.png" alt="broche">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Broche Happy Berry</div>
+          <div class="product-desc">Broche artesanal esmaltado, da coleção Happy Berry.</div>
+          <div class="product-price">R$ 15,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Broche Happy Berry','MIKAKO',15,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\bolsahb.png" alt="bolsa">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Mochila Happy Berry</div>
+          <div class="product-desc">Mochila de pano da Happy Berry, da coleção Happy Berry.</div>
+          <div class="product-price">R$ 115,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Mochila Happy Berry','MIKAKO',115,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\CROPPEDHB.png" alt="cropped">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Cropped Happy Berry</div>
+          <div class="product-desc">Cropped branco bordado, da coleção Happy Berry.</div>
+          <div class="product-price">R$ 60,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Cropped Happy Berry','MIKAKO',60,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\peluciahb.png" alt="pelucia">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Pelúcia Happy Berry</div>
+          <div class="product-desc">Pelúcia do mascote da Happy Berry, da coleção Happy Berry.</div>
+          <div class="product-price">R$ 98,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Pelúcia Happy Berry','MIKAKO',98,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\livrohb.png" alt="livro">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Livro de Colorir Happy Berry</div>
+          <div class="product-desc">Livro de colorir inspirado na marca, da coleção Happy Berry.</div>
+          <div class="product-price">R$ 30,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Livro de Colorir Happy Berry','MIKAKO',30,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\moletomhb.png" alt="moletom">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Moletom Happy Berry</div>
+          <div class="product-desc">Moletom de algodão, da coleção Happy Berry.</div>
+          <div class="product-price">R$ 179,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Moletom Happy Berry','MIKAKO',179,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\regatahb.png" alt="regata">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Regata Happy Berry</div>
+          <div class="product-desc">Regata com a logo da marca, da coleção Happy Berry.</div>
+          <div class="product-price">R$ 64,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Regata Happy Berry','MIKAKO',64,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\blusaazulhb.png" alt="blusa azul">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Camiseta Azul Gatinhos</div>
+          <div class="product-desc">Camiseta branca e azul de gatinhos, modelo largo.</div>
+          <div class="product-price">R$ 78,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Camiseta AZul Gatinhos','MIKAKO',78,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\laçohb.png" alt="laço">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Laço Rosa</div>
+          <div class="product-desc">Laço de cabelo na cor rosa, feito com cetim.</div>
+          <div class="product-price">R$ 12,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Laço Rosa','MIKAKO',12,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\laços3hb.png" alt="kit laços">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Kit Três Laços</div>
+          <div class="product-desc">Kit laços de cabelo nas cores: azul, rosa e verde, feitos com cetim.</div>
+          <div class="product-price">R$ 32,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Kit Três Laços','MIKAKO',32,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\saiajeanshb.png" alt="saia jeans">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Saia Jeans com Detalhes Rosa</div>
+          <div class="product-desc">Sais Jeans rodada com detalhes de laço rosa nas laterais.</div>
+          <div class="product-price">R$ 89,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Saia Jeans com Detalhes Rosal','MIKAKO',89,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\moletomrosahb.png" alt="moletom rosa">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Moletom Angel</div>
+          <div class="product-desc">Moletom rosa feito com algodão, com a estampa "Angel".</div>
+          <div class="product-price">R$ 149,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Moletom Angel','MIKAKO',149,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\blusarosahb.png" alt="blusa rosa">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Camiseta Rosa Borboletas</div>
+          <div class="product-desc">Camiseta rosa com a estampa de boeboletas, modelo largo.</div>
+          <div class="product-price">R$ 78,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Camiseta Rosa Borboletas','MIKAKO',78,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\botarosahb.png" alt="bota rosa">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Bota Couro Rosa</div>
+          <div class="product-desc">Bota de salto alto da cor rosa, feita com couro .</div>
+          <div class="product-price">R$ 180,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Bota Couro Rosa','MIKAKO',180,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\saiabrancahb.png" alt="saia branca">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Saia Branca</div>
+          <div class="product-desc">Saia rodada da cor branca, feita com linho.</div>
+          <div class="product-price">R$ 69,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Saia Branca','MIKAKO',69,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\jaquetacourohb.png" alt="jaqueta couro">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Jaqueta de Couro Rosa</div>
+          <div class="product-desc">Jaqueta de couro na cor rosa, com botões, zíper e cinto.</div>
+          <div class="product-price">R$ 200,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Jaqueta de Couro Rosa','MIKAKO',200,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="MIKAKO_ITENS\botabrancahb.png" alt="bota branca">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Bota Couro Branca</div>
+          <div class="product-desc">Bota de couro na cor branca, com salto, cadarço e cintos.</div>
+          <div class="product-price">R$ 190,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Bota Couro Branca','MIKAKO',190,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="index.html">Início</a>
+      <a href="contato.html">Contato</a>
+      <a href="login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2026 AKINDO — Inspirado em Gokinjo Monogatari</div>
+  </div>
+</footer>
+
+  <script defer src="main.js"></script>
+  <script defer src="pwa.js"></script>
+</body>
+</html>

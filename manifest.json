@@ -1,0 +1,74 @@
+{
+  "name": "AKINDO - Mago do Comércio",
+  "short_name": "AKINDO",
+  "description": "As marcas de Gokinjo Monogatari, em um só lugar. Moda, arte e criatividade.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#f87ca5",
+  "background_color": "#f0f6ff",
+
+  "icons": [
+    {
+      "src": "/imagens/logo-72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/imagens/logo-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/imagens/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/imagens/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+
+  "shortcuts": [
+    {
+      "name": "Início",
+      "url": "/index.html",
+      "icons": [
+        {
+          "src": "/imagens/logo-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Contato",
+      "url": "/contato.html",
+      "icons": [
+        {
+          "src": "/imagens/logo-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+
+  "screenshots": [
+    {
+      "src": "/imagens/screenshot-mobile.png",
+      "sizes": "750x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Página Inicial Mobile"
+    },
+    {
+      "src": "/imagens/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Página Inicial Desktop"
+    }
+  ]
+}

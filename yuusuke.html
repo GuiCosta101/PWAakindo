@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUUSUKE — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="./imagens/favicon.ico" type="image/x-icon">
+<style>
+  .brand-page-hero { background: linear-gradient(135deg, #212121 0%, #424242 60%, #9e9e9e 100%); }
+  .add-cart-btn { background: #424242; }
+  .add-cart-btn:hover { background: #212121; }
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star" style="color:#df6bff;">★</div>
+    <div class="loader-text">YUUSUKE</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-link">
+      <div class="logo">
+        <img src="imagens\logoAkindo.jpg" alt="AKINDO" class="logo-img">
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contato.html" class="nav-link">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()"><span>🛍️</span><span class="cart-count" id="cart-count">0</span></button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<section class="brand-page-hero">
+  <div class="brand-hero-content">
+    <div class="brand-hero-img"><img src="imagens\logo yuusuke.png" alt="YUUSUKE"></div>
+    <div class="brand-hero-name">YUUSUKE</div>
+    <div class="brand-hero-tagline">Lucent Lines</div>
+    <a href="index.html" class="brand-back-btn">← Voltar às marcas</a>
+  </div>
+  <div class="hero-deco">
+    <div class="deco-circle c1"></div>
+    <div class="deco-star s2">⚡</div>
+    <div class="deco-star s3">★</div>
+  </div>
+</section>
+
+<main id="main-content">
+  <section class="products-section">
+    <div style="margin-bottom:2rem; padding:1.5rem; background:#f5f5f5; border-left:5px solid #424242; border-radius:0 12px 12px 0;">
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+        <strong style="color:#424242;">LUCENT LINES</strong> é o espaço onde a arte ganha vida através do talento. A marca oferece ilustrações, pinturas e trabalhos personalizados feitos à mão, além de materiais para desenhos e pinturas. Seja uma lembrança especial ou uma obra encomendada, cada criação é marcada por traços lindos e muita personalidade.
+      </p>
+    </div>
+    <div class="section-tag">⚡ COLEÇÃO ⚡</div>
+    <h2 class="section-title">Produtos YUUSUKE</h2>
+    
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\tintaINK.png" alt="Tinta Ink Profissional Preta">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tinta Ink Profissional Preta</div>
+          <div class="product-desc">Tinta Ink de alta pigmentação com acabamento fosco profundo. Acompanha caneta bico de pena clássica, ideal para caligrafia, contornos e ilustrações detalhadas.</div>
+          <div class="product-price">R$ 55,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Tinta Ink Profissional Preta','YUUSUKE',55,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\tela.png" alt="Tela para Pintura">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tela para Pintura</div>
+          <div class="product-desc">Tela para pintura de madeira reflorestada. Tecido 100% algodão com camada de primer universal, pronto para receber tinta acrílica ou a óleo.</div>
+          <div class="product-price">R$ 30,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Tela para Pintura','YUUSUKE',30,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\cavalete.png" alt="Cavalete de Mesa">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Cavalete de Mesa</div>
+          <div class="product-desc">Cavalete compacto e articulado, feito em madeira maciça com ajuste de inclinação.</div>
+          <div class="product-price">R$ 59,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Cavalete de Mesa','YUUSUKE',59,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\pinceis.png" alt="Conjunto de Pincéis - 7 Peças">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Conjunto de Pincéis - 7 Peças</div>
+          <div class="product-desc">Kit com 7 pincéis de cerdas sintéticas macias de formatos variados (chato, redondo, filete e leque). Cabos de madeira confortáveis.</div>
+          <div class="product-price">R$ 78,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Conjunto de Pincéis - 7 Peças','YUUSUKE',78,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\portaPinceis.png" alt="Organizador de Mesa">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Organizador de Mesa</div>
+          <div class="product-desc">Suporte organizador em acrílico preto para secagem e armazenamento de pincéis.</div>
+          <div class="product-price">R$ 38,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Organizador de Mesa','YUUSUKE',38,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\kitTinta.png" alt="Estojo de Tintas Guache Profissional">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Estojo de Tintas Guache Profissional</div>
+          <div class="product-desc">Paleta completa com 30 tubos de guache de alta opacidade e excelente cobertura.</div>
+          <div class="product-price">R$ 115,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Estojo de Tintas Guache Profissional','YUUSUKE',115,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\kitDesenho.png" alt="Kit Materiais para Desenho">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Kit Materiais para Desenho</div>
+          <div class="product-desc">Kit com materiais de desenho Profissional, contem 29 peças (lápis, canetas).</div>
+          <div class="product-price">R$ 79,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Kit Materiais para Desenho','YUUSUKE',79,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\caderno.png" alt="Caderno de Desenho Sketchbook">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Caderno de Desenho Sketchbook</div>
+          <div class="product-desc">Sketchbook com capa dura e elástico de fechamento. Folhas sem pauta.</div>
+          <div class="product-price">R$ 35,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Caderno de Desenho Sketchbook','YUUSUKE',35,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\personalizada.png" alt="Faça seu Pedido! - Personalizado">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Faça seu Pedido! - Personalizado</div>
+          <div class="product-desc">Faça seu pedido personalizado (Desenho, Caricatura, Tela, Pintura). Chame no WhatsApp (11)94672-2745</div>
+          <div class="product-price">Preço a Combinar</div>
+          <button class="add-cart-btn" onclick="addToCart('Faça seu Pedido! - Personalizado','YUUSUKE',(0),'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\telaArvore.png" alt="Tela Pintada à Mão 'Outono na Floresta'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tela Pintada à Mão "Outono na Floresta"</div>
+          <div class="product-desc">Pintura artística original, retratando uma paisagem de outono com texturas marcantes feitas à espátula.</div>
+          <div class="product-price">R$ 275,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Tela Pintada à Mão Outono na Floresta','YUUSUKE',275,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\telaPraia.png" alt="Tela Pintada à Mão 'Jardim de Primavera'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tela Pintada à Mão "Jardim de Primavera"</div>
+          <div class="product-desc">Pintura artística original decorativa pintada com tinta acrílica premium, trazendo cores vibrantes que simulam um campo florido.</div>
+          <div class="product-price">R$ 275,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Tela Pintada à Mão Jardim de Primavera','YUUSUKE',275,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="YUUSUKE_ITENS\telaPassaros.png" alt="Tela Pintada à Mão 'Passarinhos Azuis'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tela Pintada à Mão "Passarinhos Azuis"</div>
+          <div class="product-desc">Pintura artística original delicada de casal de pássaros tropicais sobre fundo neutro texturizado.</div>
+          <div class="product-price">R$ 85,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Tela Pintada à Mão Passarinhos Azuis','YUUSUKE',85,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="index.html">Início</a><a href="contato.html">Contato</a><a href="login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2026 AKINDO — Inspirado em Gokinjo Monogatari</div>
+  </div>
+</footer>
+  <script defer src="main.js"></script>
+  <script defer src="pwa.js"></script>
+</body>
+</html>

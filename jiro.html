@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIRO — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="./imagens/favicon.ico" type="image/x-icon">
+<style>
+  .brand-page-hero { background: linear-gradient(135deg, #0a1628 0%, #0d2a5e 60%, #90caf9 100%); }
+  .add-cart-btn { background: #0d47a1; }
+  .add-cart-btn:hover { background: #0a1628; }
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star" style="color:#3dd6c8;">★</div>
+    <div class="loader-text">JIRO</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-link">
+      <div class="logo">
+        <img src="imagens\logoAkindo.jpg" alt="AKINDO" class="logo-img">
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contato.html" class="nav-link">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()"><span>🛍️</span><span class="cart-count" id="cart-count">0</span></button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<section class="brand-page-hero">
+  <div class="brand-hero-content">
+    <div class="brand-hero-img"><img src="imagens\logo jiro.png" alt="JIRO"></div>
+    <div class="brand-hero-name">JIRO</div>
+    <div class="brand-hero-tagline">Glitch Dreams</div>
+    <a href="index.html" class="brand-back-btn">← Voltar às marcas</a>
+  </div>
+  <div class="hero-deco"><div class="deco-circle c3"></div><div class="deco-star s1">⬡</div></div>
+</section>
+
+<main id="main-content">
+  <section class="products-section">
+    <div style="margin-bottom:2rem; padding:1.5rem; background:#e3f2fd; border-left:5px solid #0d47a1; border-radius:0 12px 12px 0;">
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+        <strong style="color:#0d47a1;">GLITCH DREAMS</strong> é a marca perfeita para quem ama videogames e tecnologia. A loja reúne jogos independentes desenvolvidos por Jiro, com ideias originais e universos únicos. Além disso, oferece acessórios e itens para setups gamers, transformando qualquer espaço em um verdadeiro centro de diversão.
+      </p>
+    </div>
+    <div class="section-tag">⬡ COLEÇÃO ⬡</div>
+    <h2 class="section-title">Produtos JIRO</h2>
+    
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\jogoStarBound.png" alt="Starbound Quest">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Starbound Quest - Jogo Autoral</div>
+          <div class="product-desc">Gênero: RPG de aventura. Em um universo dividido por guerras entre planetas, você controla um jovem explorador que encontra um artefato capaz de alterar o destino da galáxia. Viaje por mundos únicos, faça aliados e enfrente criaturas misteriosas para impedir uma ameaça cósmica.</div>
+          <div class="product-price">R$ 145,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Starbound Quest','JIRO',145,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\JogoPixel.png" alt="Pixel Galaxy">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Pixel Galaxy - Jogo Autoral</div>
+          <div class="product-desc">Gênero: Plataforma retrô. Um clássico inspirado nos jogos de 16 bits. Corra, pule e explore planetas cheios de segredos enquanto coleta peças para consertar sua nave e voltar para casa.</div>
+          <div class="product-price">R$ 280,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Pixel Galaxy','JIRO',280,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\jogoDream.png" alt="Dream Universe">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Dream Universe - Jogo Autoral</div>
+          <div class="product-desc">Gênero: Aventura narrativa. Quando os sonhos das pessoas começam a desaparecer, uma garota ganha a habilidade de viajar por mundos criados pela imaginação humana. Cada sonho revela uma história diferente, cheia de desafios e emoções.</div>
+          <div class="product-price">R$ 165,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Dream Universe','JIRO',165,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\jogoNovaFrontier.png" alt="Nova Frontier">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Nova Frontier -  Jogo Autoral</div>
+          <div class="product-desc">Gênero: Simulação e exploração espacial. Construa sua própria colônia em um planeta desconhecido. Gerencie recursos, faça pesquisas científicas e descubra os mistérios escondidos nas ruínas de uma civilização antiga.</div>
+          <div class="product-price">R$ 172,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Nova Frontier','JIRO',172,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\jogoCrown.png" alt="The Forgotten Crown">
+        </div>
+        <div class="product-info">
+          <div class="product-name">The Forgotten Crown - Jogo Autoral</div>
+          <div class="product-desc">Gênero: RPG de fantasia. Após o desaparecimento do rei, o reino mergulha no caos. Como um aventureiro improvável, você deverá reunir relíquias lendárias e descobrir a verdade por trás da antiga coroa perdida.</div>
+          <div class="product-price">R$ 220,00</div>
+          <button class="add-cart-btn" onclick="addToCart('The Forgotten Crown','JIRO',220,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\jogoBunny.png" alt="Bunny Town">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Bunny Town -  Jogo Autoral</div>
+          <div class="product-desc">Gênero: Simulação casual. Crie e administre uma pequena cidade habitada por coelhos adoráveis. Decore casas, plante alimentos, participe de festivais e ajude os moradores em missões especiais.</div>
+          <div class="product-price">R$ 148,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Bunny Town','JIRO',148,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\controle.png" alt="Controle SNES USB">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Controle SNES USB</div>
+          <div class="product-desc">Controle Snes Usb Super Nintendo Pc Notebook Computador.</div>
+          <div class="product-price">R$ 50,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Controle SNES USB','JIRO',50,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\nintendo.png" alt="Nintendo Switch">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Nintendo Switch</div>
+          <div class="product-desc">Nintendo Switch 2 32gb, na cor preta.</div>
+          <div class="product-price">R$ 249,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Nintendo Switch','JIRO',249,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\atari.png" alt="Atari Console">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Atari Console</div>
+          <div class="product-desc">Atari Console Retro 2600+ Pac-man Edition Amarelo.</div>
+          <div class="product-price">R$ 215,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Atari Console','JIRO',215,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\mouse.png" alt="Mouse Sem Fio">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Mouse Sem Fio</div>
+          <div class="product-desc">Mouse sem fio, na cor branca. Contém RGB.</div>
+          <div class="product-price">R$ 179,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Mouse Sem Fio','JIRO',179,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\teclado.png" alt="Teclado RGB">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Teclado RGB</div>
+          <div class="product-desc">Teclado Gamer Magnético, na cor branca. Contém RGB.</div>
+          <div class="product-price">R$ 266,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Teclado RGB','JIRO',266,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="JIRO_ITENS\headset.png" alt="Headset">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Headset</div>
+          <div class="product-desc">Headset Gamer com fio, na cor branca e roxa.</div>
+          <div class="product-price">R$ 224,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Headset','JIRO',224,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="index.html">Início</a><a href="contato.html">Contato</a><a href="login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2026 AKINDO — Inspirado em Gokinjo Monogatari</div>
+  </div>
+</footer>
+  <script defer src="main.js"></script>
+  <script defer src="pwa.js"></script>
+</body>
+</html>

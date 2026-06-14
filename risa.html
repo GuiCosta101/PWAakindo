@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RISA — AKINDO</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="./imagens/favicon.ico" type="image/x-icon">
+  <style>
+    .brand-page-hero {
+      background: linear-gradient(135deg, #7f0000 0%, #c62828 60%, #ef9a9a 100%);
+    }
+
+    .add-cart-btn {
+      background: #c62828;
+    }
+
+    .add-cart-btn:hover {
+      background: #7f0000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="page-loader">
+    <div class="loader-inner">
+      <div class="loader-star" style="color:#ff8c42;">★</div>
+      <div class="loader-text">RISA</div>
+    </div>
+  </div>
+
+  <header id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo">
+          <img src="imagens\logoAkindo.jpg" alt="AKINDO" class="logo-img">
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" onclick="toggleCart()"><span>🛍️</span><span class="cart-count"
+            id="cart-count">0</span></button>
+        <div class="user-area" id="user-area">
+          <span id="greeting-text"></span>
+          <a href="login.html" class="login-btn" id="login-btn">Login</a>
+          <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+      <button class="checkout-btn">Finalizar Compra ✨</button>
+    </div>
+  </div>
+
+  <section class="brand-page-hero">
+    <div class="brand-hero-content">
+      <div class="brand-hero-img"><img src="imagens\logo risa.png" alt="RISA"></div>
+      <div class="brand-hero-name">RISA</div>
+      <div class="brand-hero-tagline">Black LolliPop</div>
+      <a href="index.html" class="brand-back-btn">← Voltar às marcas</a>
+    </div>
+    <div class="hero-deco">
+      <div class="deco-circle c2"></div>
+      <div class="deco-star s1">◆</div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <section class="products-section">
+      <div
+        style="margin-bottom:2rem; padding:1.5rem; background:#ffebee; border-left:5px solid #c62828; border-radius:0 12px 12px 0;">
+        <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+          <strong style="color:#c62828;">BLACK LOLLIPOP</strong> traz uma visão divertida e rebelde da moda infantil. A
+          marca combina roupas, calçados e acessórios com influências punk e rock ‘n’ roll, sem perder o lado criativo
+          da infância. Cada peça é feita para crianças que adoram expressar sua personalidade desde cedo.
+        </p>
+      </div>
+      <div class="section-tag">◆ COLEÇÃO ◆</div>
+      <h2 class="section-title">Produtos RISA</h2>
+
+      <div class="products-grid">
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\allStar.png" alt="All Star">
+          </div>
+          <div class="product-info">
+            <div class="product-name">All Star</div>
+            <div class="product-desc">All Star preto cano médio, tamanho infantil(20-32).</div>
+            <div class="product-price">R$ 156,00</div>
+            <button class="add-cart-btn" onclick="addToCart('All Star','RISA',156,'🛍️')">Adicionar ao Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\couro2.png" alt="Jaqueta Couro Punk">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Jaqueta Couro Punk</div>
+            <div class="product-desc">Jaqueta de couro preta com detalhes punk. Tamanho infantil(6-12).</div>
+            <div class="product-price">R$ 280,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Jaqueta Couro Punk','RISA',280,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\pulseira.png" alt="Pulseira Punk">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Pulseira Punk</div>
+            <div class="product-desc">Pulseira de couro com detalhes punk com regulador. Tamanho único.</div>
+            <div class="product-price">R$ 12,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Pulseira Punk','RISA',12,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\correnteCalça.png" alt="Corrente para Calça">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Corrente para Calça</div>
+            <div class="product-desc">Correntes de metal com cruzes para calça. Tamanho único.</div>
+            <div class="product-price">R$ 24,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Corrente para Calça','RISA',24,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\vans.png" alt="Tênis Vans">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Tênis Vans</div>
+            <div class="product-desc">Tênis Vans de pano com o cano alto. Tamanho infantil(20-32).</div>
+            <div class="product-price">R$ 137,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Tênis Vans','RISA',137,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\couro1.png" alt="Jaqueta Couro Feminina">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Jaqueta Couro Feminina</div>
+            <div class="product-desc">Jaqueta de couro preta feminina com zíper. Tamanho infantil(6-12).</div>
+            <div class="product-price">R$ 210,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Jaqueta Couro Feminina','RISA',210,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\colar.png" alt="Corrente de Cruz">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Corrente de Cruz</div>
+            <div class="product-desc">Corrente de prata com detalhe de cruzes. Tamanho infantil.</div>
+            <div class="product-price">R$ 64,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Corrente de Cruz','RISA',64,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\bandanas.png" alt="Kit 2 Bandanas">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Kit 2 Bandanas</div>
+            <div class="product-desc">Conjunto com 2 bandanas na cor preta e vermelha.</div>
+            <div class="product-price">R$ 31,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Kit 2 Bandanas','RISA',31,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\calça.png" alt="Calça Alternativa">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Calça Alternativa</div>
+            <div class="product-desc">Calça alternativa preta e branca com corrente. Tamanho infantil(6-12).</div>
+            <div class="product-price">R$ 89,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Calça Alternativa','RISA',89,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\coturno.png" alt="Coturno Feminino">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Coturno Feminino</div>
+            <div class="product-desc">Coturno feminino de couro com solado antiderrapante e detalhe de coração. Tamanho
+              infantil(20-32).</div>
+            <div class="product-price">R$ 119,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Coturno Feminino','RISA',119,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\guns.png" alt="Camiseta Guns N' Roses - Oversize">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Camiseta Guns N' Roses - Oversize</div>
+            <div class="product-desc">Camiseta oversized com estampa da banda Guns N' Roses. Tamanho infantil(6-12).
+            </div>
+            <div class="product-price">R$ 69,00</div>
+            <button class="add-cart-btn"
+              onclick="addToCart('Camiseta Guns N Roses - Oversize','RISA',69,'🛍️')">Adicionar ao Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\soad.png" alt="Camiseta System of a Down - Oversize">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Camiseta System of a Down - Oversize</div>
+            <div class="product-desc">Camiseta oversized com estampa da banda System of a Down. Tamanho infantil(6-12).
+            </div>
+            <div class="product-price">R$ 69,00</div>
+            <button class="add-cart-btn"
+              onclick="addToCart('Camiseta System of a Down - Oversize','RISA',69,'🛍️')">Adicionar ao Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="RISA_ITENS\metallica.png" alt="Camiseta Metallica - Oversize">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Camiseta Metallica - Oversize</div>
+            <div class="product-desc">Camiseta oversized com estampa da banda Metallica. Tamanho infantil(6-12).</div>
+            <div class="product-price">R$ 69,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Camiseta Metallica - Oversize','RISA',69,'🛍️')">Adicionar
+              ao Carrinho</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+      <div class="footer-links">
+        <a href="index.html">Início</a><a href="contato.html">Contato</a><a href="login.html">Login</a>
+      </div>
+      <div class="footer-copy">© 2026 AKINDO — Inspirado em Gokinjo Monogatari</div>
+    </div>
+  </footer>
+    <script defer src="main.js"></script>
+  <script defer src="pwa.js"></script>
+</body>
+
+</html>

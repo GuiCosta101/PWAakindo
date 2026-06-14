@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUUSUKE — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/style.css">
+<style>
+  .brand-page-hero { background: linear-gradient(135deg, #5500aa 0%, #9900e0 60%, #df6bff 100%); }
+  .add-cart-btn { background: #9900e0; }
+  .add-cart-btn:hover { background: #5500aa; }
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star" style="color:#df6bff;">★</div>
+    <div class="loader-text">YUUSUKE</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo-link">
+      <div class="logo"><span class="logo-star">★</span><span class="logo-text">AKINDO</span><span class="logo-sub">商人の魔法使い</span></div>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link">Início</a>
+      <a href="./contato.html" class="nav-link">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()"><span>🛍️</span><span class="cart-count" id="cart-count">0</span></button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="./login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<section class="brand-page-hero">
+  <div class="brand-hero-content">
+    <span class="brand-hero-emoji">⚡</span>
+    <div class="brand-hero-name">YUUSUKE</div>
+    <div class="brand-hero-tagline">Energia & Atitude — エネルギーと態度</div>
+    <a href="../../index.html" class="brand-back-btn">← Voltar às marcas</a>
+  </div>
+  <div class="hero-deco">
+    <div class="deco-circle c1"></div>
+    <div class="deco-star s2">⚡</div>
+    <div class="deco-star s3">★</div>
+  </div>
+</section>
+
+<main id="main-content">
+  <section class="products-section">
+    <div style="margin-bottom:2rem; padding:1.5rem; background:#f8eeff; border-left:5px solid #9900e0; border-radius:0 12px 12px 0;">
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+        <strong style="color:#9900e0;">YUUSUKE</strong> é o galã misterioso de Gokinjo, rival artístico de Mikako. Sua marca é ousada, dark e cheia de energia — peças que combinam o visual do anime anos 90 com uma atitude punk. Quem veste YUUSUKE está pronto para causar.
+      </p>
+    </div>
+    <div class="section-tag">⚡ COLEÇÃO ⚡</div>
+    <h2 class="section-title">Produtos YUUSUKE</h2>
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#f5e8ff,#e0b8ff);">⚡</div>
+        <div class="product-info">
+          <div class="product-name">Camiseta Thunder</div>
+          <div class="product-desc">Camiseta preta com estampa de raio lilás neon. Corte slim fit.</div>
+          <div class="product-price">R$ 95,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Camiseta Thunder','YUUSUKE',95,'⚡')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#efe0ff,#d0a0ff);">🥾</div>
+        <div class="product-info">
+          <div class="product-name">Coturno Roxo</div>
+          <div class="product-desc">Coturno de couro na cor roxa com detalhes metálicos prateados. Sola plataforma.</div>
+          <div class="product-price">R$ 398,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Coturno Roxo','YUUSUKE',398,'🥾')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#f2e5ff,#d8b0ff);">🧥</div>
+        <div class="product-info">
+          <div class="product-name">Casaco Trench Dark</div>
+          <div class="product-desc">Trench coat longo em tom roxo escuro. Forro estampado, cintura marcada.</div>
+          <div class="product-price">R$ 520,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Casaco Trench Dark','YUUSUKE',520,'🧥')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#eee0ff,#cca8ff);">💜</div>
+        <div class="product-info">
+          <div class="product-name">Anel Caveira Roxo</div>
+          <div class="product-desc">Anel de caveira em metal escurecido com olhos de pedra ametista.</div>
+          <div class="product-price">R$ 68,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Anel Caveira Roxo','YUUSUKE',68,'💜')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#f0e8ff,#d8b8ff);">🕶️</div>
+        <div class="product-info">
+          <div class="product-name">Óculos Espelhado</div>
+          <div class="product-desc">Óculos com armação oval e lentes espelhadas em roxo. UV400.</div>
+          <div class="product-price">R$ 128,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Óculos Espelhado','YUUSUKE',128,'🕶️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#f5eaff,#e0c0ff);">📿</div>
+        <div class="product-info">
+          <div class="product-name">Corrente Dupla</div>
+          <div class="product-desc">Corrente dupla com pingente de raio. Metal escurecido oxidado.</div>
+          <div class="product-price">R$ 85,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Corrente Dupla','YUUSUKE',85,'📿')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="../../index.html">Início</a>
+      <a href="./contato.html">Contato</a>
+      <a href="./login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2024 AKINDO — Inspirado em Gokinjo Monogatari de Ai Yazawa × TOEI Animation</div>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

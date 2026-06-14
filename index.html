@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKINDO - Mago do Comércio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=Noto+Serif+JP:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#f87ca5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AKINDO">
+  <link rel="apple-touch-icon" href="/images/logo-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="shortcut icon" href="./imagens/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+  <div id="page-loader">
+    <div class="loader-inner">
+      <div class="loader-star">★</div>
+      <div class="loader-text">AKINDO</div>
+    </div>
+  </div>
+
+  <header id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo">
+          <img src="imagens\logoAkindo.jpg" alt="AKINDO" class="logo-img">
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active">Início</a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" onclick="toggleCart()">
+          <span class="cart-icon">🛍️</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <div class="user-area" id="user-area">
+          <span id="greeting-text"></span>
+          <a href="login.html" class="login-btn" id="login-btn">Login</a>
+          <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Seu Carrinho 🛍️</h3>
+      <button onclick="toggleCart()" class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">Seu carrinho está vazio~</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+      <button class="checkout-btn">Finalizar Compra ✨</button>
+    </div>
+  </div>
+
+  <section class="hero-parallax" id="hero">
+    <div class="parallax-bg" id="parallax-bg"></div>
+    <div class="parallax-stars" id="parallax-stars"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Gokinjo Monogatari</div>
+      <h1 class="hero-title">
+        <span class="title-line1">AKINDO</span>
+        <span class="title-line2">Mago do Comércio</span>
+      </h1>
+      <p class="hero-desc">As marcas de Gokinjo, em um só lugar.</p>
+      <a href="#brands" class="hero-cta">Explorar Marcas ↓</a>
+    </div>
+    <div class="hero-deco">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+      <div class="deco-circle c3"></div>
+      <div class="deco-star s1">✦</div>
+      <div class="deco-star s2">✦</div>
+      <div class="deco-star s3">★</div>
+    </div>
+  </section>
+
+  <section class="carousel-section" id="carousel-section">
+    <div class="section-tag">★ DESTAQUE ★</div>
+    <h2 class="section-title">Novidades</h2>
+    <div class="carousel-wrap">
+      <button class="carousel-btn prev" onclick="moveCarousel(-1)">‹</button>
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="carousel-track">
+          <div class="carousel-slide">
+            <div class="slide-img">
+              <img src="imagens\MIKAKO.png" alt="Coleção Mikako">
+            </div>
+            <div class="slide-info">
+              <span class="slide-brand">MIKAKO</span>
+              <p>Coleção Primavera — looks exclusivos bordados à mão</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-img">
+              <img src="imagens\TSUTOMU.png" alt="Coleção Tsutomu">
+            </div>
+            <div class="slide-info">
+              <span class="slide-brand">TSUTOMU</span>
+              <p>Street wear com alma de rock — edição limitada</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-img">
+              <img src="imagens\RISA.png" alt="Coleção Risa">
+            </div>
+            <div class="slide-info">
+              <span class="slide-brand">RISA</span>
+              <p>Arte e moda se encontram — acessórios artísticos</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-img">
+              <img src="imagens\P-CHAN.png" alt="Coleção P-Chan">
+            </div>
+            <div class="slide-info">
+              <span class="slide-brand">MAI</span>
+              <p>Feminilidade kawaii — coleção floral exclusiva</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-img">
+              <img src="imagens\JIRO.png" alt="Coleção Jiro">
+            </div>
+            <div class="slide-info">
+              <span class="slide-brand">JIRO</span>
+              <p>Design industrial — peças únicas e ousadas</p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="slide-img">
+              <img src="imagens\YUUSUKE.png" alt="Coleção Yuusuke">
+            </div>
+            <div class="slide-info">
+              <span class="slide-brand">YUUSUKE</span>
+              <p>Energia e atitude — moda que faz barulho</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+    </div>
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </section>
+
+  <section class="vitrine-section" id="vitrine-section" aria-label="Vitrine Virtual">
+    <div class="section-tag">✦ EM DESTAQUE ✦</div>
+    <h2 class="section-title">Vitrine Virtual</h2>
+    <p class="section-desc">Passe o mouse para adicionar direto ao carrinho</p>
+
+    <div class="vitrine-filters" role="group" aria-label="Filtrar por marca">
+      <button class="vitrine-filter-btn active" data-brand="Todos" onclick="setVitrineFilter('Todos')">Todos</button>
+      <button class="vitrine-filter-btn" data-brand="MIKAKO" onclick="setVitrineFilter('MIKAKO')">MIKAKO</button>
+      <button class="vitrine-filter-btn" data-brand="TSUTOMU" onclick="setVitrineFilter('TSUTOMU')">TSUTOMU</button>
+      <button class="vitrine-filter-btn" data-brand="RISA" onclick="setVitrineFilter('RISA')">RISA</button>
+      <button class="vitrine-filter-btn" data-brand="MAI" onclick="setVitrineFilter('P-CHAN')">P-CHAN</button>
+      <button class="vitrine-filter-btn" data-brand="JIRO" onclick="setVitrineFilter('JIRO')">JIRO</button>
+      <button class="vitrine-filter-btn" data-brand="YUUSUKE" onclick="setVitrineFilter('YUUSUKE')">YUUSUKE</button>
+    </div>
+
+    <div class="vitrine-grid" id="vitrine-grid" aria-live="polite"></div>
+  </section>
+
+  <section class="brands-section" id="brands">
+    <div class="section-tag">✦ MARCAS ✦</div>
+    <h2 class="section-title">Marcas de Gokinjo</h2>
+    <p class="section-desc">Clique em uma marca para entrar na loja</p>
+    <div class="brands-grid">
+
+      <a href="mikako.html" class="brand-card" style="--c1:#e91e8c;--c2:#f8bbd0;--c3:#880e4f;">
+        <div class="brand-card-bg"></div>
+        <div class="brand-avatar"><img src="imagens\logo mikako.png" alt="Mikako"></div>
+        <div class="brand-logo-name">MIKAKO</div>
+        <div class="brand-tagline">Happy Berry</div>
+        <div class="brand-arrow">→</div>
+      </a>
+
+      <a href="tsutomu.html" class="brand-card" style="--c1:#388e3c;--c2:#c8e6c9;--c3:#1b5e20;">
+        <div class="brand-card-bg"></div>
+        <div class="brand-avatar"><img src="imagens\logo tsutomu.png" alt="Tsutomu"></div>
+        <div class="brand-logo-name">TSUTOMU</div>
+        <div class="brand-tagline">AstroBoyz</div>
+        <div class="brand-arrow">→</div>
+      </a>
+
+      <a href="risa.html" class="brand-card" style="--c1:#921a1a;--c2:#ffcdd2;--c3:#7f0000;">
+        <div class="brand-card-bg"></div>
+        <div class="brand-avatar"><img src="imagens\logo risa.png" alt="Risa"></div>
+        <div class="brand-logo-name">RISA</div>
+        <div class="brand-tagline">Black Lollipop</div>
+        <div class="brand-arrow">→</div>
+      </a>
+
+      <a href="mai.html" class="brand-card" style="--c1:#7b1fa2;--c2:#e1bee7;--c3:#4a148c;">
+        <div class="brand-card-bg"></div>
+        <div class="brand-avatar"><img src="imagens\logo pchan.png" alt="P-Chan"></div>
+        <div class="brand-logo-name">P-CHAN</div>
+        <div class="brand-tagline">Cotton Bunny</div>
+        <div class="brand-arrow">→</div>
+      </a>
+
+      <a href="jiro.html" class="brand-card" style="--c1:#0d47a1;--c2:#bbdefb;--c3:#0a1628;">
+        <div class="brand-card-bg"></div>
+        <div class="brand-avatar"><img src="imagens\logo jiro.png" alt="Jiro"></div>
+        <div class="brand-logo-name">JIRO</div>
+        <div class="brand-tagline">Glitch Dreams</div>
+        <div class="brand-arrow">→</div>
+      </a>
+
+      <a href="yuusuke.html" class="brand-card" style="--c1:#616161;--c2:#e0e0e0;--c3:#212121;">
+        <div class="brand-card-bg"></div>
+        <div class="brand-avatar"><img src="imagens\logo yuusuke.png" alt="Yuusuke"></div>
+        <div class="brand-logo-name">YUUSUKE</div>
+        <div class="brand-tagline">Lucent Lines</div>
+        <div class="brand-arrow">→</div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-star">★</span> AKINDO
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="contato.html">Contato</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 AKINDO — Inspirado em Gokinjo Monogatari
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="main.js"></script>
+  <script defer src="pwa.js"></script>
+</body>
+
+</html>

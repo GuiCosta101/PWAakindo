@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-CHAN — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="./imagens/favicon.ico" type="image/x-icon">
+<style>
+  .brand-page-hero { background: linear-gradient(135deg, #4a148c 0%, #7b1fa2 60%, #ce93d8 100%); }
+  .add-cart-btn { background: #7b1fa2; }
+  .add-cart-btn:hover { background: #4a148c; }
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star" style="color:#ba71fd;">★</div>
+    <div class="loader-text">P-CHAN</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-link">
+      <div class="logo">
+        <img src="imagens\logoAkindo.jpg" alt="AKINDO" class="logo-img">
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contato.html" class="nav-link">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()"><span>🛍️</span><span class="cart-count" id="cart-count">0</span></button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<section class="brand-page-hero">
+  <div class="brand-hero-content">
+    <div class="brand-hero-img"><img src="imagens\logo pchan.png" alt="P-CHAN"></div>
+    <div class="brand-hero-name">P-CHAN</div>
+    <div class="brand-hero-tagline">Cotton Bunny</div>
+    <a href="index.html" class="brand-back-btn">← Voltar às marcas</a>
+  </div>
+  <div class="hero-deco"><div class="deco-circle c1"></div><div class="deco-star s3">🌸</div></div>
+</section>
+
+<main id="main-content">
+  <section class="products-section">
+    <div style="margin-bottom:2rem; padding:1.5rem; background:#f3e5f5; border-left:5px solid #7b1fa2; border-radius:0 12px 12px 0;">
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+        <strong style="color:#7b1fa2;">COTTON BUNNY</strong> é um verdadeiro mundo de fofura. A marca é especializada em bichinhos de pelúcia artesanais e bonecas feitas à mão, produzidas com carinho e atenção a cada detalhe. Cada peça é única e carrega o charme mais delicado de Gokinjo.
+      </p>
+    </div>
+    <div class="section-tag">🌸 COLEÇÃO 🌸</div>
+    <h2 class="section-title">Produtos P-CHAN</h2>
+    
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\ursoBranco.png" alt="Urso de Peluche Classic Cream">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Urso de Peluche Classic Cream</div>
+          <div class="product-desc">Urso de pelúcia branco super macio feito em fibra de poliéster hipoalergénica e enchimento fofinho.</div>
+          <div class="product-price">R$ 95,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Urso de Peluche Classic Cream','P-CHAN',95,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\bonecaAzul.png" alt="Boneca de Pano 'Manu'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Boneca de Pano "Manu"</div>
+          <div class="product-desc">Boneca artesanal feita de algodão e vestido de tecido leve. Cabelo de lã macia.</div>
+          <div class="product-price">R$ 72,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Boneca de Pano Manu','P-CHAN',72,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\elefantePelucia.png" alt="Elefantinho de Pelúcia">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Elefantinho de Pelúcia</div>
+          <div class="product-desc">Pelúcia de elefante feito com tecido plush de toque aveludado. Detalhes realistas nas orelhas e costura reforçada para maior durabilidade.</div>
+          <div class="product-price">R$ 86,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Elefantinho de Pelúcia','P-CHAN',86,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\bonecaRoxa.png" alt="Boneca de Pano 'Lorena'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Boneca de Pano "Lorena"</div>
+          <div class="product-desc">Boneca de pano com lindos cabelos de lã cacheado. Roupa feita em tecido de tricoline lilás.</div>
+          <div class="product-price">R$ 72,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Boneca de Pano Lorena','P-CHAN',72,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\fada.png" alt="Fada de Pano 'Pinky'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Fada de Pano "Pinky"</div>
+          <div class="product-desc">Boneca de pano estilo fada, com asas de tule brilhante e vestido de cetim rosa. Detalhes de bordados à mão.</div>
+          <div class="product-price">R$ 75,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Fada de Pano Pinky','P-CHAN',75,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\bichoPreguiça.png" alt="Bicho Preguiça de Pelúcia">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Bicho Preguiça de Pelúcia</div>
+          <div class="product-desc">Bicho preguiça de pelúcia macio e texturizado. Pés e mãos com detalhes em feltro macio.</div>
+          <div class="product-price">R$ 65,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Bicho Preguiça de Pelúcia','P-CHAN',65,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\bailarina.png" alt="Bailarina de Pano 'Catty'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Bailarina de Pano "Catty"</div>
+          <div class="product-desc">Boneca de pano estilo bailarina, com saia de tule e vestido rosa. Detalhes de bordados à mão.</div>
+          <div class="product-price">R$ 75,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Bailarina de Pano Catty','P-CHAN',75,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\Raposa.png" alt="Raposa de Pelúcia">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Raposa de Pelúcia</div>
+          <div class="product-desc">Pelúcia de raposa feita de algodão e focinho bordado. Detalhes de bordados à mão.</div>
+          <div class="product-price">R$ 85,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Raposa de Pelúcia','P-CHAN',85,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\bonecaRosa.png" alt="Boneca de Pano 'Duda'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Boneca de Pano "Duda"</div>
+          <div class="product-desc">Boneca de pano com laços cor-de-rosa. Feita com materiais antialérgicos e corpo maleável.</div>
+          <div class="product-price">R$ 72,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Boneca de Pano Duda','P-CHAN',72,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\ursoMarrom.png" alt="Urso de Pelúcia PomPom">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Urso de Pelúcia PomPom</div>
+          <div class="product-desc">O tradicional ursinho castanho. Feito com algodão e toque super suave.</div>
+          <div class="product-price">R$ 89,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Urso de Pelúcia PomPom','P-CHAN',89,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\chaveiroHellokitty.png" alt="Chaveiro de Pelúcia Hello Kitty">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Chaveiro de Pelúcia Hello Kitty</div>
+          <div class="product-desc">Mini pelúcia da Hello Kitty com gancho e argola metálica resistente para chaves ou mochilas.</div>
+          <div class="product-price">R$ 25,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Chaveiro de Pelúcia Hello Kitty','P-CHAN',25,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+            <article class="product-card">
+        <div class="product-img">
+          <img src="P-CHAN_ITENS\chaveiroCoração.png" alt="Chaveiro de Pelúcia Coração">
+        </div>
+        <div class="product-info">
+          <div class="product-name">Chaveiro de Pelúcia Coração</div>
+          <div class="product-desc">Chaveiro em formato de coração feito de pelúcia. Macio ao toque, ideal para personalizar a sua mala ou chaves com muito estilo.</div>
+          <div class="product-price">R$ 15,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Chaveiro de Pelúcia Coração','P-CHAN',15,'🛍️')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="index.html">Início</a><a href="contato.html">Contato</a><a href="login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2026 AKINDO — Inspirado em Gokinjo Monogatari</div>
+  </div>
+</footer>
+  <script defer src="main.js"></script>
+  <script defer src="pwa.js"></script>
+</body>
+</html>

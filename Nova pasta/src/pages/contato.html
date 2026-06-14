@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star">★</div>
+    <div class="loader-text">AKINDO</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo-link">
+      <div class="logo">
+        <span class="logo-star">★</span>
+        <span class="logo-text">AKINDO</span>
+        <span class="logo-sub">商人の魔法使い</span>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link">Início</a>
+      <a href="./contato.html" class="nav-link active">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        <span class="cart-icon">🛍️</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="./login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Seu Carrinho 🛍️</h3>
+    <button onclick="toggleCart()" class="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<main id="main-content" class="contact-page">
+  <div class="section-tag">✦ FALE COM A GENTE ✦</div>
+  <h1>Contato</h1>
+  <p>Tem dúvidas, sugestões ou quer colaborar com o AKINDO? Manda uma mensagem!</p>
+
+  <form class="contact-form" onsubmit="sendContact(event)">
+    <div class="form-group">
+      <label for="c-name">Seu nome</label>
+      <input type="text" id="c-name" placeholder="Nome completo" required />
+    </div>
+    <div class="form-group">
+      <label for="c-email">E-mail</label>
+      <input type="email" id="c-email" placeholder="seu@email.com" required />
+    </div>
+    <div class="form-group">
+      <label for="c-subject">Assunto</label>
+      <input type="text" id="c-subject" placeholder="Sobre o quê você quer falar?" />
+    </div>
+    <div class="form-group">
+      <label for="c-msg">Mensagem</label>
+      <textarea id="c-msg" placeholder="Escreva sua mensagem aqui..." required></textarea>
+    </div>
+    <button type="submit" class="contact-submit">Enviar ✨</button>
+  </form>
+
+  <div style="margin-top:3rem; padding:2rem; background:#fff; border:2px solid var(--border); border-radius:16px;">
+    <div class="section-tag">★ ONDE ESTAMOS ★</div>
+    <h2 style="font-family:var(--font-display); margin:0.5rem 0 1rem; font-size:1.3rem;">Gokinjo — Bairro Criativo</h2>
+    <p style="color:var(--ink2); font-size:0.9rem; line-height:1.7;">
+      📍 Rua Gokinjo, 19 — Bairro das Artes<br>
+      📞 (11) 9 4567-8901<br>
+      ✉️ contato@akindo.jp<br>
+      🕐 Seg–Sex: 10h–18h
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="../../index.html">Início</a>
+      <a href="./contato.html">Contato</a>
+      <a href="./login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2024 AKINDO — Inspirado em Gokinjo Monogatari de Ai Yazawa × TOEI Animation</div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+function sendContact(e) {
+  e.preventDefault();
+  showToast('✉️ Mensagem enviada! Logo retornaremos.');
+  e.target.reset();
+}
+</script>
+</body>
+</html>

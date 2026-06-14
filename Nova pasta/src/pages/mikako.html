@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIKAKO — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/style.css">
+<style>
+  .brand-page-hero { background: linear-gradient(135deg, #ff3d7a 0%, #ff9dc0 50%, #ffc0cb 100%); }
+  .brand-accent { --accent: #ff3d7a; }
+  .product-img { background: linear-gradient(135deg, #fff0f4, #ffc0cb); }
+  .add-cart-btn { background: #ff3d7a; }
+  .add-cart-btn:hover { background: #cc0050; }
+  .brand-about { background: #fff0f4; border-left: 5px solid #ff3d7a; }
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star" style="color:#ff6b9d;">★</div>
+    <div class="loader-text">MIKAKO</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo-link">
+      <div class="logo">
+        <span class="logo-star">★</span>
+        <span class="logo-text">AKINDO</span>
+        <span class="logo-sub">商人の魔法使い</span>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link">Início</a>
+      <a href="./contato.html" class="nav-link">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        <span class="cart-icon">🛍️</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="./login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<section class="brand-page-hero" role="banner">
+  <div class="brand-hero-content">
+    <span class="brand-hero-emoji">🧵</span>
+    <div class="brand-hero-name">MIKAKO</div>
+    <div class="brand-hero-tagline">Criatividade sem limites — 創造性の限界なし</div>
+    <a href="../../index.html" class="brand-back-btn">← Voltar às marcas</a>
+  </div>
+  <div class="hero-deco">
+    <div class="deco-circle c1"></div>
+    <div class="deco-star s1">✦</div>
+    <div class="deco-star s2">★</div>
+  </div>
+</section>
+
+<main id="main-content">
+  <section class="products-section">
+    <div style="margin-bottom:2rem; padding:1.5rem; background:#fff0f4; border-left:5px solid #ff3d7a; border-radius:0 12px 12px 0;">
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+        <strong style="color:#ff3d7a; font-size:1rem;">MIKAKO</strong> é a marca da estilista mais talentosa de Gokinjo. Seus designs misturam bordados feitos à mão, tecidos inusitados e uma estética única que combina kawaii com o grotesco. Cada peça é uma declaração de amor pela moda.
+      </p>
+    </div>
+
+    <div class="section-tag">✦ COLEÇÃO ✦</div>
+    <h2 class="section-title">Produtos MIKAKO</h2>
+
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#fff0f4,#ffc0cb);">🧵</div>
+        <div class="product-info">
+          <div class="product-name">Blusa Bordada Especial</div>
+          <div class="product-desc">Bordados feitos à mão com fios coloridos. Edição limitada, cada peça é única.</div>
+          <div class="product-price">R$ 189,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Blusa Bordada Especial','MIKAKO',189,'🧵')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#ffe0ea,#ffaac8);">👗</div>
+        <div class="product-info">
+          <div class="product-name">Vestido Patchwork</div>
+          <div class="product-desc">Recortes de tecidos vintage costurados com amor. Cada detalhe conta uma história.</div>
+          <div class="product-price">R$ 245,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Vestido Patchwork','MIKAKO',245,'👗')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#fff5f8,#ffccd9);">🎀</div>
+        <div class="product-info">
+          <div class="product-name">Broche Exclusivo</div>
+          <div class="product-desc">Broche artesanal esmaltado. Formato de estrela com cristais rosas.</div>
+          <div class="product-price">R$ 45,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Broche Exclusivo','MIKAKO',45,'🎀')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#ffdde8,#ff9dc0);">🧣</div>
+        <div class="product-info">
+          <div class="product-name">Cachecol Tricô</div>
+          <div class="product-desc">Tricô artesanal com padrão exclusivo. Quentinho e estiloso para o inverno.</div>
+          <div class="product-price">R$ 98,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Cachecol Tricô','MIKAKO',98,'🧣')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#fff0f4,#ffc0cb);">👜</div>
+        <div class="product-info">
+          <div class="product-name">Bolsa Bordada</div>
+          <div class="product-desc">Bolsa de lona com bordados florais. Alça ajustável, espaço para tudo.</div>
+          <div class="product-price">R$ 132,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Bolsa Bordada','MIKAKO',132,'👜')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#ffe8f0,#ffb3cc);">🌸</div>
+        <div class="product-info">
+          <div class="product-name">Scrunchie Floral</div>
+          <div class="product-desc">Elástico de cabelo em cetim com aplique floral bordado.</div>
+          <div class="product-price">R$ 28,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Scrunchie Floral','MIKAKO',28,'🌸')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="../../index.html">Início</a>
+      <a href="./contato.html">Contato</a>
+      <a href="./login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2024 AKINDO — Inspirado em Gokinjo Monogatari de Ai Yazawa × TOEI Animation</div>
+  </div>
+</footer>
+
+<script src=".././js/main.js"></script>
+</body>
+</html>

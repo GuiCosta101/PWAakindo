@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSUTOMU — AKINDO</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/style.css">
+<style>
+  .brand-page-hero { background: linear-gradient(135deg, #1a2a6e 0%, #2b5fff 60%, #5b8fff 100%); }
+  .add-cart-btn { background: #2b5fff; }
+  .add-cart-btn:hover { background: #1a2a6e; }
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-star" style="color:#5b8fff;">★</div>
+    <div class="loader-text">TSUTOMU</div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="header-inner">
+    <a href="../../index.html" class="logo-link">
+      <div class="logo"><span class="logo-star">★</span><span class="logo-text">AKINDO</span><span class="logo-sub">商人の魔法使い</span></div>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link">Início</a>
+      <a href="./contato.html" class="nav-link">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()"><span class="cart-icon">🛍️</span><span class="cart-count" id="cart-count">0</span></button>
+      <div class="user-area" id="user-area">
+        <span id="greeting-text"></span>
+        <a href="./login.html" class="login-btn" id="login-btn">Login</a>
+        <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+    <button class="checkout-btn">Finalizar Compra ✨</button>
+  </div>
+</div>
+
+<section class="brand-page-hero">
+  <div class="brand-hero-content">
+    <span class="brand-hero-emoji">🎸</span>
+    <div class="brand-hero-name">TSUTOMU</div>
+    <div class="brand-hero-tagline">Rock & Street — ロックの精神</div>
+    <a href="../../index.html" class="brand-back-btn">← Voltar às marcas</a>
+  </div>
+  <div class="hero-deco">
+    <div class="deco-circle c1"></div>
+    <div class="deco-star s2">★</div>
+  </div>
+</section>
+
+<main id="main-content">
+  <section class="products-section">
+    <div style="margin-bottom:2rem; padding:1.5rem; background:#f0f4ff; border-left:5px solid #2b5fff; border-radius:0 12px 12px 0;">
+      <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+        <strong style="color:#2b5fff;">TSUTOMU</strong> é o melhor amigo de Mikako e seu maior admirador secreto. Sua marca mistura o espírito do rock com o street wear urbano. Peças oversized, estampas de banda e uma atitude que não liga pra moda — mas acaba ditando ela.
+      </p>
+    </div>
+    <div class="section-tag">★ COLEÇÃO ★</div>
+    <h2 class="section-title">Produtos TSUTOMU</h2>
+    <div class="products-grid">
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#e8eeff,#b8d4ff);">🎸</div>
+        <div class="product-info">
+          <div class="product-name">Camiseta Rock Print</div>
+          <div class="product-desc">100% algodão, estampa exclusiva de guitarra vintage. Lavagem stone-washed.</div>
+          <div class="product-price">R$ 89,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Camiseta Rock Print','TSUTOMU',89,'🎸')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#dce7ff,#a8c4ff);">🧥</div>
+        <div class="product-info">
+          <div class="product-name">Jaqueta Denim Oversized</div>
+          <div class="product-desc">Jaqueta jeans com patches de banda costurados. Estilo grunge autêntico.</div>
+          <div class="product-price">R$ 298,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Jaqueta Denim Oversized','TSUTOMU',298,'🧥')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#eef2ff,#c8d8ff);">🩳</div>
+        <div class="product-info">
+          <div class="product-name">Bermuda Cargo Street</div>
+          <div class="product-desc">Bermuda cargo com múltipsos bolsos. Tecido resistente, cor grafite.</div>
+          <div class="product-price">R$ 145,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Bermuda Cargo Street','TSUTOMU',145,'🩳')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#e0e8ff,#b0c8ff);">🎒</div>
+        <div class="product-info">
+          <div class="product-name">Mochila Skate</div>
+          <div class="product-desc">Mochila resistente com adesivos exclusivos de banda. Compartimento para prancha.</div>
+          <div class="product-price">R$ 178,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Mochila Skate','TSUTOMU',178,'🎒')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#e8f0ff,#c0d8ff);">🧢</div>
+        <div class="product-info">
+          <div class="product-name">Boné Snapback</div>
+          <div class="product-desc">Boné com logo bordado e aba reta. Ajuste por snap clássico.</div>
+          <div class="product-price">R$ 68,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Boné Snapback','TSUTOMU',68,'🧢')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#dce8ff,#a8ccff);">🔑</div>
+        <div class="product-info">
+          <div class="product-name">Pingente Guitarra</div>
+          <div class="product-desc">Pingente metálico em forma de guitarra elétrica. Corrente de 45cm inclusa.</div>
+          <div class="product-price">R$ 38,00</div>
+          <button class="add-cart-btn" onclick="addToCart('Pingente Guitarra','TSUTOMU',38,'🔑')">Adicionar ao Carrinho</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+    <div class="footer-links">
+      <a href="../../index.html">Início</a>
+      <a href="./contato.html">Contato</a>
+      <a href="./login.html">Login</a>
+    </div>
+    <div class="footer-copy">© 2024 AKINDO — Inspirado em Gokinjo Monogatari de Ai Yazawa × TOEI Animation</div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

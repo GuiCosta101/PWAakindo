@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TSUTOMU — AKINDO</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Serif+JP:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="./imagens/favicon.ico" type="image/x-icon">
+  <style>
+    .brand-page-hero {
+      background: linear-gradient(135deg, #2a7f3d 0%, #51ba56 60%, #81c784 100%);
+    }
+
+    .add-cart-btn {
+      background: #399c3e;
+    }
+
+    .add-cart-btn:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="page-loader">
+    <div class="loader-inner">
+      <div class="loader-star" style="color:#5b8fff;">★</div>
+      <div class="loader-text">TSUTOMU</div>
+    </div>
+  </div>
+
+  <header id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link">
+        <div class="logo">
+          <img src="imagens\logoAkindo.jpg" alt="AKINDO" class="logo-img">
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" onclick="toggleCart()"><span class="cart-icon">🛍️</span><span class="cart-count"
+            id="cart-count">0</span></button>
+        <div class="user-area" id="user-area">
+          <span id="greeting-text"></span>
+          <a href="login.html" class="login-btn" id="login-btn">Login</a>
+          <button class="logout-btn" id="logout-btn" onclick="logout()" style="display:none">Sair</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Seu Carrinho 🛍️</h3><button onclick="toggleCart()" class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></div>
+      <button class="checkout-btn">Finalizar Compra ✨</button>
+    </div>
+  </div>
+
+  <section class="brand-page-hero">
+    <div class="brand-hero-content">
+      <div class="brand-hero-img"><img src="imagens\logo tsutomu.png" alt="TSUTOMU"></div>
+      <div class="brand-hero-name">TSUTOMU</div>
+      <div class="brand-hero-tagline">AstroBoyz</div>
+      <a href="index.html" class="brand-back-btn">← Voltar às marcas</a>
+    </div>
+    <div class="hero-deco">
+      <div class="deco-circle c1"></div>
+      <div class="deco-star s2">★</div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <section class="products-section">
+      <div
+        style="margin-bottom:2rem; padding:1.5rem; background:#e8f5e9; border-left:5px solid #2e7d32; border-radius:0 12px 12px 0;">
+        <p style="font-size:0.9rem; line-height:1.8; color:var(--ink2);">
+          <strong style="color:#2e7d32;">ASTROBOYZ</strong> é a marca mais criativa de Gokinjo quando o assunto é ficção
+          científica. A loja reúne esculturas, brinquedos e peças decorativas feitas em metal e resina, inspiradas em
+          alienígenas, astronautas, robôs e galáxias distantes. Cada criação parece ter vindo diretamente de outro
+          planeta.
+        </p>
+      </div>
+      <div class="section-tag">★ COLEÇÃO ★</div>
+      <h2 class="section-title">Produtos TSUTOMU</h2>
+
+      <div class="products-grid">
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\etNaNave.png" alt="Disco Voador UFO-BOY">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Disco Voador UFO-BOY</div>
+            <div class="product-desc">Disco voador de metal com um piloto extraterrestre articulado e luzes decorativas.
+            </div>
+            <div class="product-price">R$ 129,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Disco Voador UFO-BOY','TSUTOMU',129,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\astronautaComEt.png" alt="Robô Piloto - Cosmo Capsule">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Robô Piloto - Cosmo Capsule</div>
+            <div class="product-desc">Robô piloto com design futurista e detalhes em metal. Uma cápsula em que um
+              extraterrestre está sendo controlado dentro por um astronauta.</div>
+            <div class="product-price">R$ 298,00</div>
+            <button class="add-cart-btn"
+              onclick="addToCart('Robô Piloto - Cosmo Capsule','TSUTOMU',298,'🛍️')">Adicionar ao Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\naveEspacialRobo.png" alt="Droide Aranha">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Droide Aranha</div>
+            <div class="product-desc">Droide robô com um visual mecânico e quatro patas articuladas, feito com metal.
+            </div>
+            <div class="product-price">R$ 195,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Droide Aranha','TSUTOMU',195,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\etNaveAnda.png" alt="Robô Explorador">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Robô Explorador</div>
+            <div class="product-desc">Robô explorador com design futurista e detalhes em metal. Tem braços mecânicos
+              articulados e uma cúpula transparente de acrílico.</div>
+            <div class="product-price">R$ 298,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Robô Explorador','TSUTOMU',298,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\LuminariaAstro.png" alt="Projetor Astronauta">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Projetor Astronauta</div>
+            <div class="product-desc">Projetor em forma de astronauta, projeta uma galáxia com o céu estrelado. Vem com
+              controle remoto.</div>
+            <div class="product-price">R$ 118,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Projetor Astronauta','TSUTOMU',118,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\LuminariaLua.png" alt="Luminária Lua">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Luminária Lua</div>
+            <div class="product-desc">Luminária em forma de lua cheia, projeta uma luz suave e ambiente.</div>
+            <div class="product-price">R$ 88,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Luminária Lua','TSUTOMU',88,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\AstroComBola.png" alt="Escultura Astronauta">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Escultura Astronauta</div>
+            <div class="product-desc">Escultura de um astronauta com a lua, feita em resina.</div>
+            <div class="product-price">R$ 122,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Escultura Astronauta','TSUTOMU',122,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\AstronautaParede.png" alt="Decorador de Parede Astronauta">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Decorador de Parede Astronauta</div>
+            <div class="product-desc">Decorador de parede em forma de um astronauta subindo, feito em plástico
+              resistente.</div>
+            <div class="product-price">R$ 48,00</div>
+            <button class="add-cart-btn"
+              onclick="addToCart('Decorador de Parede Astronauta','TSUTOMU',48,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\astroNoFoguete.png" alt="Escultura Astronauta no Foguete">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Escultura Astronauta no Foguete</div>
+            <div class="product-desc">Escultura de um astronauta em cima de um foguete, feita em resina.</div>
+            <div class="product-price">R$ 107,00</div>
+            <button class="add-cart-btn"
+              onclick="addToCart('Escultura Astronauta no Foguete','TSUTOMU',107,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\PeluciaEt.png" alt="Pelucia ET">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Pelucia ET</div>
+            <div class="product-desc">Pelucia de E.T., feita em tecido macio e confortável.</div>
+            <div class="product-price">R$ 46,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Pelucia ET','TSUTOMU',46,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\decoracaoParede.png" alt="Decoração para Parede Galáxia">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Decoração para Parede Galáxia</div>
+            <div class="product-desc">Decoração para parede com elementos da galáxia. Brilham no escuro.</div>
+            <div class="product-price">R$ 97,00</div>
+            <button class="add-cart-btn"
+              onclick="addToCart('Decoração para Parede Galáxia','TSUTOMU',97,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img">
+            <img src="TSUTOMU_ITENS\NaveComAstronauta.png" alt="Brinquedo Nave Espacial">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Brinquedo Nave Espacial</div>
+            <div class="product-desc">Brinquedo de nave espacial. A porta abre e possui um astronauta pilotando.</div>
+            <div class="product-price">R$ 75,00</div>
+            <button class="add-cart-btn" onclick="addToCart('Brinquedo Nave Espacial','TSUTOMU',75,'🛍️')">Adicionar ao
+              Carrinho</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo"><span class="logo-star">★</span> AKINDO</div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="contato.html">Contato</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div class="footer-copy">© 2026 AKINDO — Inspirado em Gokinjo Monogatari</div>
+    </div>
+  </footer>
+
+    <script defer src="main.js"></script>
+  <script defer src="pwa.js"></script>
+</body>
+
+</html>

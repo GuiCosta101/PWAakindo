@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline • AKINDO</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f0f6ff 0%, #d1ecfa 100%);
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 500px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      margin: 20px;
+    }
+
+    h1 {
+      color: #f87ca5;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      font-family: 'Zen Dots', cursive;
+    }
+
+    p {
+      color: #051b3d;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .stars {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    button {
+      background: #f87ca5;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-top: 1rem;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ff6b9d;
+    }
+
+    .retry-icon {
+      font-size: 1.2rem;
+      margin-right: 8px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="stars">
+      ⭐ ✨ ⭐ ✨ ⭐
+    </div>
+    <h1>Você está offline</h1>
+    <p>
+      O mundo mágico da AKINDO ainda está aqui,<br>
+      mas sua conexão parece ter desaparecido.
+    </p>
+    <p>
+      ✨ Assim que a internet voltar,<br>
+      suas informações serão sincronizadas automaticamente.
+    </p>
+    <button onclick="location.reload()">
+      <span class="retry-icon">🔄</span> Tentar Novamente
+    </button>
+  </div>
+</body>
+</html>
